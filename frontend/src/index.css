@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0a0e1a] text-white font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(45, 212, 191, 0.08) 0%, transparent 70%),
+      linear-gradient(180deg, #0a0e1a 0%, #0d1220 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 pl-12 text-white placeholder-white/30 outline-none transition-all duration-200 focus:border-teal-400/60 focus:bg-white/[.08] focus:ring-2 focus:ring-teal-400/20;
+  }
+
+  .btn-primary {
+    @apply relative w-full py-4 rounded-xl font-semibold text-base tracking-wide transition-all duration-300 overflow-hidden;
+    background: linear-gradient(135deg, #14b8a6, #6366f1);
+    box-shadow: 0 4px 20px rgba(20, 184, 166, 0.35);
+  }
+
+  .btn-primary:hover {
+    @apply scale-[1.02];
+    box-shadow: 0 6px 28px rgba(20, 184, 166, 0.5);
+  }
+
+  .btn-primary:active {
+    @apply scale-[0.99];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl border border-white/20 text-white/70 hover:border-teal-400/50 hover:text-white transition-all duration-200 text-sm;
+  }
+
+  .plan-card {
+    @apply glass-card p-5 flex flex-col gap-4 transition-all duration-300 hover:border-teal-400/30;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(45, 212, 191, 0.15);
+  }
+
+  .stat-pill {
+    @apply flex items-center gap-1.5 bg-white/5 rounded-lg px-3 py-1.5 text-xs text-white/70;
+  }
+
+  .badge-match {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(234, 179, 8, 0.1));
+    color: #fbbf24;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+  }
+
+  .badge-price {
+    @apply inline-block text-xs font-semibold px-3 py-1 rounded-full;
+    background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(99, 102, 241, 0.2));
+    color: #5eead4;
+    border: 1px solid rgba(20, 184, 166, 0.3);
+  }
+}
+
+/* Subtle grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #14b8a6;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
